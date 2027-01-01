@@ -1,0 +1,47 @@
+# Publishes a version on NuGet when its tag is pushed: raise <Version> in Steadyprint.csproj, then tag it `v<version>`.
+# The second job waits for an approval in the environment `nuget`. NuGet knows this workflow as a
+# trusted publisher, by the name of this file and of the environment, so no key is stored.
+name: release
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: The tag is the version of the project
+        run: test "$GITHUB_REF_NAME" = "v$(dotnet msbuild src/Steadyprint -getProperty:Version)"
+      - run: dotnet test tests/Steadyprint.Tests
+      - run: dotnet pack src/Steadyprint --configuration Release --output packed
+      - uses: actions/upload-artifact@v4
+        with:
+          name: packed
+          path: packed/*.nupkg
+          if-no-files-found: error
+  publish:
+    needs: pack
+    runs-on: ubuntu-latest
+    environment: nuget
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - uses: actions/download-artifact@v4
+        with:
+          name: packed
+      - uses: NuGet/login@v1
+        id: login
+        with:
+          user: steadyprint
+      - run: dotnet nuget push *.nupkg --api-key "$KEY" --source https://api.nuget.org/v3/index.json
+        env:
+          KEY: ${{ steps.login.outputs.NUGET_API_KEY }}

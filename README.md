@@ -4,8 +4,6 @@ The .NET client for [Steadyprint](https://steadyprint.eu), an API that turns HTM
 PDF/A for archives, PDF/UA for accessibility, and Factur-X, ZUGFeRD and XRechnung e-invoices. It has no
 dependencies.
 
-**Not on NuGet yet.** When it is, this installs it:
-
 ```
 dotnet add package Steadyprint
 ```
