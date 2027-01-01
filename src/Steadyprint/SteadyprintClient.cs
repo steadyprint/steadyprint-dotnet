@@ -62,7 +62,7 @@ public sealed class SteadyprintClient
             },
             cancellationToken);
 
-    /// <summary>A part of a form with its name in quotes, which .NET leaves out and the service needs.</summary>
+    /// <summary>A part of a form with its name in quotes, as curl and browsers write it. .NET leaves them out.</summary>
     private static HttpContent Part(string name, HttpContent content)
     {
         content.Headers.ContentDisposition = new ContentDispositionHeaderValue("form-data") { Name = $"\"{name}\"" };
