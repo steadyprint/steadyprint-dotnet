@@ -1,5 +1,6 @@
 using System.Net.Http.Headers;
 using System.Text;
+using System.Text.Json;
 
 namespace Steadyprint;
 
@@ -69,6 +70,22 @@ public sealed class SteadyprintClient
         return content;
     }
 
+    /// <summary>The sentence in a refusal: the service answers with it as it is, the gateway before it as <c>{"message": ...}</c>.</summary>
+    private static string Message(string body)
+    {
+        try
+        {
+            using var answer = JsonDocument.Parse(body);
+            return answer.RootElement.ValueKind == JsonValueKind.Object
+                && answer.RootElement.TryGetProperty("message", out var message)
+                && message.ValueKind == JsonValueKind.String ? message.GetString()! : body;
+        }
+        catch (JsonException)
+        {
+            return body;
+        }
+    }
+
     /// <summary>Sends one request, and sends it again when the service is full or the plan's rate is reached.</summary>
     private async Task<RenderResult> SendAsync(
         (string Name, string? Value)[] query, Func<HttpContent> body, CancellationToken cancellationToken)
@@ -91,7 +108,7 @@ public sealed class SteadyprintClient
             if (status is not (429 or 503) || attempt >= _retries || wait > LongestWait)
             {
                 var message = await answer.Content.ReadAsStringAsync(cancellationToken).ConfigureAwait(false);
-                throw new SteadyprintException(status, message, accessibility);
+                throw new SteadyprintException(status, Message(message), accessibility);
             }
             await Task.Delay(wait, cancellationToken).ConfigureAwait(false);
         }

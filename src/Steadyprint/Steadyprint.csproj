@@ -6,7 +6,7 @@
     <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <PackageId>Steadyprint</PackageId>
-    <Version>0.1.0</Version>
+    <Version>0.1.1</Version>
     <Authors>Bredholt Steadyprint</Authors>
     <Description>Client for Steadyprint, the HTML to PDF API: PDF/A, PDF/UA, Factur-X, ZUGFeRD and XRechnung</Description>
     <PackageTags>html-to-pdf pdf pdf-a pdf-ua accessibility factur-x zugferd xrechnung e-invoice</PackageTags>

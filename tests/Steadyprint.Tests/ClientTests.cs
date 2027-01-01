@@ -75,6 +75,19 @@ public class ClientTests
         Assert.Equal("/v1/render?variant=ua-1&strict=true", answers.Requests.Single().Url);
     }
 
+    [Theory]
+    [InlineData("{ \"statusCode\": 401, \"message\": \"Access denied.\" }", "Access denied.")]
+    [InlineData("", "")]
+    [InlineData("null", "null")]
+    [InlineData("[1]", "[1]")]
+    [InlineData("{\"message\": 1}", "{\"message\": 1}")]
+    [InlineData("{", "{")]
+    public async Task A_refusal_of_the_gateway_is_its_sentence_without_the_json_around_it(string body, string sentence)
+    {
+        var failure = await Assert.ThrowsAsync<SteadyprintException>(() => Client(new Answers((401, body, []))).RenderAsync(""));
+        Assert.Equal($"401: {sentence}", failure.Message);
+    }
+
     [Fact]
     public async Task Sends_again_when_the_service_is_full_and_gives_up_after_the_retries()
     {
