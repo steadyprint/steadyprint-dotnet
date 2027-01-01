@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <PackageId>Steadyprint</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>Bredholt Steadyprint</Authors>
+    <Description>Client for Steadyprint, the HTML to PDF API: PDF/A, PDF/UA, Factur-X, ZUGFeRD and XRechnung</Description>
+    <PackageTags>html-to-pdf pdf pdf-a pdf-ua accessibility factur-x zugferd xrechnung e-invoice</PackageTags>
+    <PackageProjectUrl>https://steadyprint.eu</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/steadyprint/steadyprint-dotnet</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="../../README.md" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
